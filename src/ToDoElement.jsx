@@ -1,6 +1,6 @@
 import Button from "./Button";
 
-export default function ToDoElement({ onClick, text }) {
+export default function ToDoElement({ onClick, onToggle, text }) {
   return (
     <div className="todo-element">
       <div className="todo-text-wrapper">
@@ -9,6 +9,9 @@ export default function ToDoElement({ onClick, text }) {
           type="checkbox"
           name="checked"
           id="todo-check"
+          onChange={(e) => {
+            onToggle(e);
+          }}
         />
         <p className="todo-text">{text}</p>
       </div>

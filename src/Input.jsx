@@ -11,6 +11,7 @@ export default function Input({ onClick, onChange, value }) {
         id="todo-text"
         value={value}
         onChange={(e) => onChange(e)}
+        placeholder="Enter To-Do..."
       />
       <Button onClick={onClick} text={"Add"} />
     </div>

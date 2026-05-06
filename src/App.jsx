@@ -12,6 +12,13 @@ function App() {
   const [value, setValue] = useState("");
   const [todos, setTodos] = useLocalStorage("todos", []);
 
+  function handleToggle(e) {
+    const text = e.target.closest(".todo-element").querySelector(".todo-text");
+
+    console.log(text);
+
+    text.classList.toggle("strike-through");
+  }
   function handleDelete(e) {
     const text = e.target
       .closest(".todo-element")
@@ -38,13 +45,20 @@ function App() {
   }
 
   const todoList = todos.map((text) => {
-    return <ToDoElement onClick={handleDelete} text={text} />;
+    return (
+      <ToDoElement onClick={handleDelete} onToggle={handleToggle} text={text} />
+    );
   });
 
   return (
     <>
       <Input onClick={handleAdd} onChange={handleChange} value={value} />
-      <div className="todo-container">{todoList}</div>
+
+      {todoList.length > 1 ? (
+        <div className="todo-container">{todoList}</div>
+      ) : (
+        <p className="no-todos">Keine Todos</p>
+      )}
     </>
   );
 }
