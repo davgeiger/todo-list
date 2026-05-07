@@ -54,7 +54,11 @@ function App() {
     <>
       <Input onClick={handleAdd} onChange={handleChange} value={value} />
 
-      <div className="todo-container">{todoList}</div>
+      {todoList.length > 0 ? (
+        <div className="todo-container">{todoList}</div>
+      ) : (
+        <p className="no-todos">Keine Todos</p>
+      )}
     </>
   );
 }
