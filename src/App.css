@@ -23,9 +23,13 @@ body {
 .button {
   font-size: 1.2rem;
   padding: 0.5rem;
-  background-color: rgb(219, 206, 18);
+  background-color: hsl(56, 85%, 46%);
   border: none;
   border-radius: 6px;
+}
+
+.button:hover {
+  background-color: hsl(56, 85%, 40%);
 }
 
 .todo-input-container {
