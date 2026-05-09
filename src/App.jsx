@@ -1,41 +1,43 @@
-import { useEffect, useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
-import Input from "./Input";
-import ToDoElement from "./ToDoElement";
-
-const STORAGE_KEY = "todos";
+import { useState } from "react";
 import { useLocalStorage } from "./storage";
+
+import { v4 as uuid4 } from "uuid";
+
+import Input from "./components/Input";
+import ToDoElement from "./components/ToDoElement";
+
+import "./App.css";
 
 function App() {
   const [value, setValue] = useState("");
   const [todos, setTodos] = useLocalStorage("todos", []);
 
-  function handleToggle(e) {
-    const text = e.target.closest(".todo-element").querySelector(".todo-text");
-
-    console.log(text);
-
-    text.classList.toggle("strike-through");
+  function handleToggle(id, isSet) {
+    setTodos(
+      todos.map((todo) => {
+        if (todo.id === id) {
+          return { ...todo, checked: isSet };
+        } else {
+          return todo;
+        }
+      }),
+    );
   }
-  function handleDelete(e) {
-    const text = e.target
-      .closest(".todo-element")
-      .querySelector(".todo-text").innerText;
 
-    const newTodos = todos.filter((todo) => {
-      if (todo != text) {
-        return todo;
-      }
-    });
-
-    setTodos((prevTodos) => [...newTodos]);
+  function handleDelete(id) {
+    setTodos(
+      todos.filter((todo) => {
+        if (todo.id !== id) {
+          return todo;
+        }
+      }),
+    );
   }
 
   function handleAdd() {
     if (value !== "") {
-      setTodos((prevTodos) => [...prevTodos, value]);
+      const newTodo = { id: uuid4(), text: value, checked: false };
+      setTodos((prevTodos) => [...prevTodos, newTodo]);
       setValue("");
     }
   }
@@ -44,9 +46,16 @@ function App() {
     setValue(e.target.value);
   }
 
-  const todoList = todos.map((text) => {
+  const todoList = todos.map((todo) => {
     return (
-      <ToDoElement onClick={handleDelete} onToggle={handleToggle} text={text} />
+      <ToDoElement
+        key={todo.id}
+        id={todo.id}
+        checked={todo.checked}
+        onClick={handleDelete}
+        onToggle={handleToggle}
+        text={todo.text}
+      />
     );
   });
 
